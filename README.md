@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌙 Profesora Luna — App de Espanhol com IA
 
 Aplicativo de ensino de espanhol com professor virtual humanizado, construído com **FastAPI** (backend) + **Streamlit** (frontend) + **Claude (Anthropic)**.
@@ -89,3 +90,7 @@ O app estará em: http://localhost:8501
         ▼
 [Claude llama-3.3-70b-versatile]
 ```
+=======
+# APP-Prof-de-Espa-ol-com-IA
+Profesor Luna — Professor de Espanhol com IA 🇪🇸✨
+>>>>>>> 07cf6e677c4d12f5f4e2e7260429f1fde94717c0
