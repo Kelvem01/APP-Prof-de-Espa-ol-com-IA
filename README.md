@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 🌙 Profesora Luna — App de Espanhol com IA
 
 Aplicativo de ensino de espanhol com professor virtual humanizado, construído com **FastAPI** (backend) + **Streamlit** (frontend) + **Claude (Anthropic)**.
