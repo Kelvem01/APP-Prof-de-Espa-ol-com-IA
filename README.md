@@ -1,4 +1,8 @@
+
 # Profesora Luna 🇪🇸🌙
+=======
+# 🌙 Profesora Luna — App de Espanhol com IA
+
 
 Aplicativo de ensino de espanhol com **professor virtual humanizado** (IA via Groq/Llama), construído com **Flask + HTML/CSS + React Native (Expo)** seguindo o padrão **MVC**.
 
