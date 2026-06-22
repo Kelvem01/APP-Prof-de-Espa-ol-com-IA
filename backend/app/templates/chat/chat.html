@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Chat — Profesora Luna{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">💬 Chat com Luna</h1>
+    <p class="page-subtitle">Converse naturalmente e pratique seu espanhol</p>
+</div>
+
+<div class="chat-layout">
+    <div class="chat-sidebar card">
+        <h3>Nível</h3>
+        <form method="get" action="{{ url_for('chat.chat') }}" id="level-form">
+            <select name="level" class="form-input" onchange="this.form.submit()">
+                <option value="iniciante" {% if level == 'iniciante' %}selected{% endif %}>🌱 Iniciante (A1-A2)</option>
+                <option value="intermediario" {% if level == 'intermediario' %}selected{% endif %}>📚 Intermediário (B1-B2)</option>
+                <option value="avancado" {% if level == 'avancado' %}selected{% endif %}>🎓 Avançado (C1-C2)</option>
+            </select>
+        </form>
+        <span class="badge badge-{{ level }}">{{ level }}</span>
+
+        <hr class="fancy-divider">
+
+        <p class="sidebar-about"><strong>Sobre a Profesora Luna</strong></p>
+        <p class="sidebar-about-text">Nascida na Argentina, moradora de Madrid. Apaixonada por ensinar e pela cultura brasileira.</p>
+
+        <form method="post" action="{{ url_for('chat.chat') }}" id="clear-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="message" value="">
+            <input type="hidden" name="history" value="[]">
+            <input type="hidden" name="level" value="{{ level }}">
+            <button type="submit" class="btn btn-secondary btn-full" onclick="return confirm('Limpar conversa?')">🗑️ Limpar conversa</button>
+        </form>
+    </div>
+
+    <div class="chat-main">
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <div class="chat-messages card" id="chat-messages">
+            {% if not history %}
+            <div class="msg-wrapper-luna">
+                <div class="avatar-luna">🌙</div>
+                <div class="msg-luna">¡Hola! Soy la Profesora Luna 🌙✨ Estou aqui para te ajudar a dominar o espanhol! Pode me fazer perguntas, pedir para praticar conversação, tirar dúvidas de gramática... o que você quiser! ¿Por dónde empezamos? 🇪🇸</div>
+            </div>
+            {% else %}
+                {% for msg in history %}
+                    {% if msg.role == "assistant" %}
+                    <div class="msg-wrapper-luna">
+                        <div class="avatar-luna">🌙</div>
+                        <div class="msg-luna">{{ msg.content }}</div>
+                    </div>
+                    {% else %}
+                    <div class="msg-wrapper-user">
+                        <div class="msg-user">{{ msg.content }}</div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <form method="post" action="{{ url_for('chat.chat') }}" class="chat-input-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="history" value='{{ history | tojson | safe if history else "[]" }}'>
+            <input type="hidden" name="level" value="{{ level }}">
+
+            <div class="chat-input-row">
+                <input type="text" name="message" class="form-input chat-input" placeholder="Escreva em português ou tente em espanhol... 😊" required autofocus>
+                <button type="submit" class="btn btn-primary">Enviar →</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

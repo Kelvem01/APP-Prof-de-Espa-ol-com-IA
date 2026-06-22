@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Profesora Luna{% endblock %}
+
+{% block content %}
+<div class="empty-state">
+    <div class="empty-state-icon">🌙</div>
+    <h2 class="empty-state-title">{{ title|default('Nada aqui ainda') }}</h2>
+    <p class="empty-state-desc">{{ message|default('Conteúdo não disponível no momento.') }}</p>
+</div>
+{% endblock %}

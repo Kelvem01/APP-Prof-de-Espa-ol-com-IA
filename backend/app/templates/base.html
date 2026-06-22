@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Profesora Luna{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        {% if current_user.is_authenticated %}
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">🌙</div>
+                <h2>Profesora Luna</h2>
+                <p class="sidebar-subtitle">Tu guía al mundo hispánico</p>
+            </div>
+
+            <div class="sidebar-user">
+                <span class="badge badge-{{ current_user.level }}">{{ current_user.level }}</span>
+                <span class="sidebar-username">{{ current_user.username }}</span>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('main.dashboard') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('main') %}nav-active{% endif %}">📊 Dashboard</a></li>
+                <li><a href="{{ url_for('chat.chat') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('chat') %}nav-active{% endif %}">💬 Chat</a></li>
+                <li><a href="{{ url_for('exercise.exercise') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('exercise') %}nav-active{% endif %}">✏️ Exercícios</a></li>
+                <li><a href="{{ url_for('translate.translate') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('translate') %}nav-active{% endif %}">🔄 Tradução</a></li>
+                <li><a href="{{ url_for('dictionary.dictionary') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('dictionary') %}nav-active{% endif %}">📖 Dicionário</a></li>
+                <li><a href="{{ url_for('profile.profile') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('profile') %}nav-active{% endif %}">⚙️ Perfil</a></li>
+                <li><a href="{{ url_for('auth.logout') }}" class="nav-link logout">🚪 Sair</a></li>
+            </ul>
+        </nav>
+        {% endif %}
+
+        <main class="main-content {% if not current_user.is_authenticated %}main-content--centered{% endif %}">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer class="app-footer">
+        <p>🌙 Profesora Luna — Sua professora de espanhol com IA 🇪🇸</p>
+        <p class="footer-credits">Feito com ❤️ para aprender español</p>
+    </footer>
+</body>
+</html>

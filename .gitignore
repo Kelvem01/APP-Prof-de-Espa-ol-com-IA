@@ -1,4 +1,7 @@
 .env
 prof_env/
 __pycache__/
-*.pyc
+*.pycaao
+backend/instance/
+backend/migrations/versions/
+*.db

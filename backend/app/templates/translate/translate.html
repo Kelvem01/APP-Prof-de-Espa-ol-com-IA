@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Tradução — Profesora Luna{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">🔄 Tradução com Explicação</h1>
+    <p class="page-subtitle">Não apenas traduz — a Luna explica o <strong>porquê</strong> de cada escolha!</p>
+</div>
+
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="card translate-card">
+    <form method="post" action="{{ url_for('translate.translate') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="level" value="{{ current_user.level }}">
+
+        <div class="form-group">
+            <label class="form-label">Direção da tradução</label>
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="direction" value="pt_to_es" class="radio-input" {% if direction == 'pt_to_es' %}checked{% endif %}>
+                    🇧🇷 Português → Espanhol 🇪🇸
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="direction" value="es_to_pt" class="radio-input" {% if direction == 'es_to_pt' %}checked{% endif %}>
+                    🇪🇸 Espanhol → Português 🇧🇷
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Texto para traduzir</label>
+            <textarea name="text" class="form-input" rows="5" placeholder="Digite o texto aqui...">{{ text }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Traduzir e Explicar 🔄</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="card translate-result">
+    <p class="translate-direction"><strong>{{ result.direction }}</strong></p>
+    <div class="result-box">
+        {{ result.translation|sanitize }}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

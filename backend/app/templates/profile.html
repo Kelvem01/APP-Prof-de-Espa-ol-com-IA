@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Perfil — Profesora Luna{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">⚙️ Meu Perfil</h1>
+    <p class="page-subtitle">Gerencie seu nível e informações da conta</p>
+</div>
+
+<div class="profile-layout">
+    <div class="card profile-card">
+        <div class="profile-info">
+            <div class="profile-avatar">🌙</div>
+            <div>
+                <h2>{{ current_user.username }}</h2>
+                <p class="profile-email">{{ current_user.email }}</p>
+                <span class="badge badge-{{ current_user.level }} badge-lg">{{ current_user.level }}</span>
+                <p class="profile-since">Membro desde {{ current_user.created_at.strftime('%d/%m/%Y') if current_user.created_at else 'hoje' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card profile-card">
+        <h3>📊 Alterar Nível</h3>
+        <p class="card-desc">Escolha o nível de dificuldade dos exercícios e conversas.</p>
+
+        <form method="post" action="{{ url_for('profile.profile') }}" class="profile-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="level">
+
+            <div class="form-group">
+                <select name="level" class="form-input">
+                    <option value="iniciante" {% if current_user.level == 'iniciante' %}selected{% endif %}>🌱 Iniciante (A1-A2)</option>
+                    <option value="intermediario" {% if current_user.level == 'intermediario' %}selected{% endif %}>📚 Intermediário (B1-B2)</option>
+                    <option value="avancado" {% if current_user.level == 'avancado' %}selected{% endif %}>🎓 Avançado (C1-C2)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar Nível</button>
+        </form>
+    </div>
+
+    <div class="card profile-card">
+        <h3>🔒 Alterar Senha</h3>
+        <p class="card-desc">Mantenha sua conta segura alterando sua senha regularmente.</p>
+
+        <form method="post" action="{{ url_for('profile.profile') }}" class="profile-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="password">
+
+            <div class="form-group">
+                <label class="form-label">Senha atual</label>
+                <input type="password" name="current_password" class="form-input" placeholder="Digite sua senha atual" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Nova senha</label>
+                <input type="password" name="new_password" class="form-input" placeholder="Mínimo de 6 caracteres" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Confirmar nova senha</label>
+                <input type="password" name="confirm_password" class="form-input" placeholder="Repita a nova senha" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Alterar Senha</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

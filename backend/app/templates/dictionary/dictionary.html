@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Dicionário — Profesora Luna{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">📖 Dicionário Contextual</h1>
+    <p class="page-subtitle">Busque qualquer palavra em espanhol e receba uma ficha completa!</p>
+</div>
+
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="card dictionary-card">
+    <form method="post" action="{{ url_for('dictionary.dictionary') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="dict-row">
+            <div class="form-group dict-word">
+                <label class="form-label">Palavra em espanhol</label>
+                <input type="text" name="word" class="form-input" placeholder="ex: quedar, madrugada, añoranza..." value="{{ word }}" required>
+            </div>
+            <div class="form-group dict-context">
+                <label class="form-label">Contexto (opcional)</label>
+                <input type="text" name="context" class="form-input" placeholder="ex: 'Me quedé en casa'" value="{{ context }}">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Buscar no Dicionário 📖</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="card dictionary-result">
+    <h2 class="dict-word-title">📌 {{ result.word }}</h2>
+    <div class="result-box">
+        {{ result.entry|sanitize }}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Profesora Luna{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">¡Hola, {{ current_user.username }}! 🌟</h1>
+    <p class="page-subtitle">Bem-vinda de volta à sua jornada com o espanhol</p>
+</div>
+
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <span class="stat-value">{{ stats.exercises }}</span>
+        <span class="stat-label">Exercícios</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ stats.corrections }}</span>
+        <span class="stat-label">Correções</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value badge badge-{{ current_user.level }}">{{ current_user.level }}</span>
+        <span class="stat-label">Nível</span>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card dashboard-card">
+        <div class="card-icon">💬</div>
+        <h3>Chat com Luna</h3>
+        <p class="card-desc">Converse com a Profesora Luna e pratique espanhol naturalmente.</p>
+        <a href="{{ url_for('chat.chat') }}" class="btn btn-primary">Conversar →</a>
+    </div>
+
+    <div class="card dashboard-card">
+        <div class="card-icon">✏️</div>
+        <h3>Exercícios</h3>
+        <p class="card-desc">Gere exercícios personalizados e receba correções.</p>
+        <a href="{{ url_for('exercise.exercise') }}" class="btn btn-primary">Praticar →</a>
+    </div>
+
+    <div class="card dashboard-card">
+        <div class="card-icon">🔄</div>
+        <h3>Tradução</h3>
+        <p class="card-desc">Traduza textos com explicações detalhadas.</p>
+        <a href="{{ url_for('translate.translate') }}" class="btn btn-primary">Traduzir →</a>
+    </div>
+
+    <div class="card dashboard-card">
+        <div class="card-icon">📖</div>
+        <h3>Dicionário</h3>
+        <p class="card-desc">Busque palavras em espanhol com contexto e exemplos.</p>
+        <a href="{{ url_for('dictionary.dictionary') }}" class="btn btn-primary">Buscar →</a>
+    </div>
+
+    <div class="card dashboard-card">
+        <div class="card-icon">⚙️</div>
+        <h3>Perfil</h3>
+        <p class="card-desc">Altere seu nível e gerencie sua conta.</p>
+        <a href="{{ url_for('profile.profile') }}" class="btn btn-primary">Editar →</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Profesora Luna",
+    "slug": "profesora-luna",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#8b2635",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.profesoraluna.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#8b2635"
+      },
+      "package": "com.profesoraluna.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

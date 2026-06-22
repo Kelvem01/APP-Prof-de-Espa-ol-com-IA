@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Exercícios — Profesora Luna{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">✏️ Gerador de Exercícios</h1>
+    <p class="page-subtitle">Escolha um tema e a Luna cria um exercício personalizado para você!</p>
+</div>
+
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="exercise-layout">
+    <div class="card exercise-form-card">
+        <form method="post" action="{{ url_for('exercise.exercise') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="generate">
+            <input type="hidden" name="level" value="{{ current_user.level }}">
+
+            <div class="form-group">
+                <label class="form-label">Tema sugerido</label>
+                <select name="topic" class="form-input">
+                    {% for t in topics %}
+                        <option value="{{ t }}" {% if topic == t %}selected{% endif %}>{{ t }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Ou escreva seu próprio tema</label>
+                <input type="text" name="topic" class="form-input" placeholder="ex: Animais, Tecnologia, Família..." value="{{ topic if topic not in topics else '' }}">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Gerar Exercício 🎲</button>
+        </form>
+    </div>
+
+    {% if exercise_content %}
+    <div class="card exercise-result">
+        <div class="result-box">
+            {{ exercise_content | safe }}
+        </div>
+
+        <hr class="fancy-divider">
+
+        <h3>📬 Envie suas respostas para correção</h3>
+        <form method="post" action="{{ url_for('exercise.exercise') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="action" value="correct">
+            <input type="hidden" name="topic" value="{{ topic }}">
+            <input type="hidden" name="level" value="{{ current_user.level }}">
+            <input type="hidden" name="exercise_content" value="{{ exercise_content }}">
+
+            <div class="form-group">
+                <textarea name="answers" class="form-input" rows="6" placeholder="Escreva suas respostas aqui, numeradas. Ex:&#10;1. Soy estudiante&#10;2. Ella está cansada...">{{ answers }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Corrigir ✅</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if correction_content %}
+    <div class="card correction-result">
+        <h3>📊 Correção da Profesora Luna</h3>
+        <div class="result-box">
+            {{ correction_content | safe }}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
