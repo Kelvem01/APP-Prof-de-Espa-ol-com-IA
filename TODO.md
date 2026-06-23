@@ -53,6 +53,7 @@ Migrar de **FastAPI + Streamlit** para **Flask + HTML/CSS + React Native** segui
 
 ### 2.2 Modelos (Models)
 - [x] **User**: id, username, email, password_hash, level, created_at
+- [ ] **User**: +xp, +last_active_date (para streak e progresso)
 - [x] **Conversation**: id, user_id, messages (JSON), created_at, updated_at
 - [x] **ExerciseHistory**: id, user_id, topic, level, exercise_content, answer, correction, created_at
 
@@ -84,6 +85,7 @@ Migrar de **FastAPI + Streamlit** para **Flask + HTML/CSS + React Native** segui
 ### 3.2 Páginas
 - [x] **Login / Register** — formulários com validação
 - [x] **Dashboard** — visão geral do aluno (nível, progresso)
+- [ ] **Dashboard v2** — analytics completo: gráfico semanal, progresso, metas, feed
 - [x] **Chat** — interface de conversa com a Profesora Luna
 - [x] **Exercícios** — gerar e responder exercícios
 - [x] **Tradução** — tradutor com explicações
@@ -175,6 +177,40 @@ Migrar de **FastAPI + Streamlit** para **Flask + HTML/CSS + React Native** segui
 - [ ] Nginx reverse proxy (ou Traefik) — SSL, static files, rate limit
 - [ ] Variáveis de ambiente: `GROQ_API_KEY`, `SECRET_KEY`, `DATABASE_URL`, `FLASK_ENV`
 - [ ] CI/CD — GitHub Actions: lint → test → build Docker → push registry
+
+## 11. Dashboard Analytics
+
+### 11.1 Modelo
+- [ ] Adicionar `xp` (Integer, default=0) e `last_active_date` (Date, nullable) ao User
+- [ ] Criar migration flask db upgrade
+
+### 11.2 Métricas (main_views.py)
+- [ ] Total de conversas realizadas
+- [ ] Total de mensagens trocadas (soma dos JSONs de Conversation)
+- [ ] Atividade por dia (últimos 7 dias) — para gráfico de barras
+- [ ] Tópicos mais estudados (agregar ExerciseHistory.topic)
+- [ ] Últimas 5 atividades (união de ExerciseHistory + Conversation)
+- [ ] Calcular XP e progresso para próximo nível
+- [ ] Calcular streak (dias consecutivos de atividade)
+
+### 11.3 Template (dashboard.html)
+- [ ] Header: saudação simples (sem nível — já está no sidebar)
+- [ ] Stats row: exercícios, correções, mensagens, streak (em vez de 3 cards genéricos)
+- [ ] Gráfico de atividade semanal (CSS bars, zero JS)
+- [ ] Barra de progresso do nível (XP / XP necessário)
+- [ ] Seção de metas (cards: "5 exercícios esta semana", "Conversar 3x")
+- [ ] Feed de últimas atividades (timeline vertical)
+
+### 11.4 Sidebar
+- [ ] Remover bloco `.sidebar-user` (nível + username redundante com dashboard)
+- [ ] Manter apenas logo + nav + logout
+
+### 11.5 CSS
+- [ ] `.activity-chart` — barras proporcionais com tooltip
+- [ ] `.progress-bar` — nível atual com fill animado
+- [ ] `.goal-card` — metas com checkbox
+- [ ] `.activity-feed` — timeline vertical com bullet points
+- [ ] Responsivo: empilhar grid em mobile
 
 ---
 

@@ -19,11 +19,6 @@
                 <p class="sidebar-subtitle">Tu guía al mundo hispánico</p>
             </div>
 
-            <div class="sidebar-user">
-                <span class="badge badge-{{ current_user.level }}">{{ current_user.level }}</span>
-                <span class="sidebar-username">{{ current_user.username }}</span>
-            </div>
-
             <ul class="sidebar-nav">
                 <li><a href="{{ url_for('main.dashboard') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('main') %}nav-active{% endif %}">📊 Dashboard</a></li>
                 <li><a href="{{ url_for('chat.chat') }}" class="nav-link {% if request.endpoint and request.endpoint.startswith('chat') %}nav-active{% endif %}">💬 Chat</a></li>
@@ -49,7 +44,7 @@
         </main>
     </div>
 
-    <footer class="app-footer">
+    <footer class="app-footer{% if current_user.is_authenticated %} app-footer--sidebar{% endif %}">
         <p>🌙 Profesora Luna — Sua professora de espanhol com IA 🇪🇸</p>
         <p class="footer-credits">Feito com ❤️ para aprender español</p>
     </footer>

@@ -91,21 +91,6 @@ a:hover {
     font-weight: 300;
 }
 
-.sidebar-user {
-    text-align: center;
-    padding: 1rem 0;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    margin-bottom: 1.5rem;
-}
-
-.sidebar-username {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
 .sidebar-nav {
     list-style: none;
     display: flex;
@@ -604,6 +589,223 @@ textarea.form-input {
     font-weight: 700;
 }
 
+/* ===== DASHBOARD GRID ===== */
+.dash-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.dash-card {
+    padding: 1.5rem;
+}
+
+.dash-wide {
+    grid-column: 1 / -1;
+}
+
+.dash-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #8b2635;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #f5d5a0;
+}
+
+/* ===== ACTIVITY CHART ===== */
+.activity-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    height: 120px;
+    padding-top: 0.5rem;
+}
+
+.chart-bar-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.chart-bar {
+    width: 100%;
+    max-width: 40px;
+    background: linear-gradient(180deg, #8b2635, #b03a4a);
+    border-radius: 4px 4px 0 0;
+    min-height: 4px;
+    transition: height 0.4s ease;
+    cursor: help;
+}
+
+.chart-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #a07050;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+/* ===== LEVEL PROGRESS ===== */
+.level-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.level-xp {
+    font-size: 0.85rem;
+    color: #a07050;
+    font-weight: 700;
+}
+
+.progress-bar-wrap {
+    width: 100%;
+    height: 10px;
+    background: #f0e0d0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b2635, #c75b6b);
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+.progress-label {
+    font-size: 0.75rem;
+    color: #a07050;
+    margin-top: 0.4rem;
+    text-align: right;
+}
+
+/* ===== GOALS ===== */
+.goal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.goal-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #5a4a3a;
+}
+
+.goal-done {
+    color: #155724;
+    text-decoration: line-through;
+}
+
+.goal-check {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* ===== TOPICS ===== */
+.topic-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.topic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0.6rem;
+    background: rgba(139,38,53,0.04);
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.topic-name {
+    color: #5a4a3a;
+    font-weight: 700;
+}
+
+.topic-count {
+    color: #a07050;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #f0e0d0;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+}
+
+/* ===== ACTIVITY FEED ===== */
+.activity-feed {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.feed-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.6rem 0.8rem;
+    background: rgba(139,38,53,0.03);
+    border-radius: 8px;
+    border-left: 3px solid #f5d5a0;
+}
+
+.feed-exercise {
+    border-left-color: #8b2635;
+}
+
+.feed-conversation {
+    border-left-color: #5a9e6f;
+}
+
+.feed-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.feed-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.feed-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #5a4a3a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.feed-meta {
+    font-size: 0.7rem;
+    color: #a07050;
+}
+
+.empty-msg {
+    color: #a07050;
+    font-size: 0.85rem;
+    font-style: italic;
+    text-align: center;
+    padding: 1rem 0;
+}
+
 /* ===== BADGES ===== */
 .badge {
     display: inline-block;
@@ -932,6 +1134,9 @@ textarea.form-input {
     color: #a07050;
     font-size: 0.8rem;
     border-top: 1px solid rgba(139,38,53,0.1);
+}
+
+.app-footer--sidebar {
     margin-left: 260px;
 }
 
@@ -986,7 +1191,8 @@ textarea.form-input {
         padding: 1.5rem;
     }
 
-    .dashboard-grid {
+    .dashboard-grid,
+    .dash-grid {
         grid-template-columns: 1fr;
     }
 
@@ -994,7 +1200,7 @@ textarea.form-input {
         width: 100%;
     }
 
-    .app-footer {
+    .app-footer--sidebar {
         margin-left: 200px;
     }
 
@@ -1058,10 +1264,6 @@ textarea.form-input {
         display: none;
     }
 
-    .sidebar-user {
-        display: none;
-    }
-
     .sidebar-nav {
         flex-direction: row;
         flex-wrap: wrap;
@@ -1088,7 +1290,7 @@ textarea.form-input {
         padding: 1rem;
     }
 
-    .app-footer {
+    .app-footer--sidebar {
         margin-left: 0;
         padding: 1rem;
     }

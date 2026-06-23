@@ -22,6 +22,7 @@ class TestConfig(BaseConfig):
 def app() -> Flask:
     app = create_app(config_class=TestConfig)
     with app.app_context():
+        _db.drop_all()
         _db.create_all()
     yield app
 

@@ -5,7 +5,7 @@
 {% block content %}
 <div class="page-header">
     <h1 class="page-title">¡Hola, {{ current_user.username }}! 🌟</h1>
-    <p class="page-subtitle">Bem-vinda de volta à sua jornada com o espanhol</p>
+    <p class="page-subtitle">Seu progresso nos estudos de espanhol</p>
 </div>
 
 <div class="dashboard-stats">
@@ -18,45 +18,102 @@
         <span class="stat-label">Correções</span>
     </div>
     <div class="stat-card">
-        <span class="stat-value badge badge-{{ current_user.level }}">{{ current_user.level }}</span>
-        <span class="stat-label">Nível</span>
+        <span class="stat-value">{{ stats.messages }}</span>
+        <span class="stat-label">Mensagens</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{% if stats.streak > 0 %}🔥{% endif %} {{ stats.streak }}</span>
+        <span class="stat-label">Dias seguidos</span>
     </div>
 </div>
 
-<div class="dashboard-grid">
-    <div class="card dashboard-card">
-        <div class="card-icon">💬</div>
-        <h3>Chat com Luna</h3>
-        <p class="card-desc">Converse com a Profesora Luna e pratique espanhol naturalmente.</p>
-        <a href="{{ url_for('chat.chat') }}" class="btn btn-primary">Conversar →</a>
+<div class="dash-grid">
+    <div class="card dash-card dash-wide">
+        <h3 class="dash-card-title">📊 Atividade recente</h3>
+        <div class="activity-chart">
+            {% for day in stats.activity %}
+            <div class="chart-bar-wrap">
+                <div class="chart-bar" style="height: {{ day.pct }}%" title="{{ day.count }} atividades — {{ day.day }}"></div>
+                <span class="chart-label">{{ day.day }}</span>
+            </div>
+            {% endfor %}
+        </div>
     </div>
 
-    <div class="card dashboard-card">
-        <div class="card-icon">✏️</div>
-        <h3>Exercícios</h3>
-        <p class="card-desc">Gere exercícios personalizados e receba correções.</p>
-        <a href="{{ url_for('exercise.exercise') }}" class="btn btn-primary">Praticar →</a>
+    <div class="card dash-card">
+        <h3 class="dash-card-title">📈 Progresso</h3>
+        <div class="level-info">
+            <span class="badge badge-{{ current_user.level }}">{{ current_user.level }}</span>
+            <span class="level-xp">{{ stats.xp }} XP</span>
+        </div>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width: {{ stats.level_progress }}%"></div>
+        </div>
+        <p class="progress-label">{{ stats.level_progress }}% para o próximo nível</p>
     </div>
 
-    <div class="card dashboard-card">
-        <div class="card-icon">🔄</div>
-        <h3>Tradução</h3>
-        <p class="card-desc">Traduza textos com explicações detalhadas.</p>
-        <a href="{{ url_for('translate.translate') }}" class="btn btn-primary">Traduzir →</a>
+    <div class="card dash-card">
+        <h3 class="dash-card-title">🏆 Metas</h3>
+        <ul class="goal-list">
+            <li class="goal-item{% if stats.exercises >= 5 %} goal-done{% endif %}">
+                <span class="goal-check">{{ '✅' if stats.exercises >= 5 else '⬜' }}</span>
+                <span>5 exercícios esta semana</span>
+            </li>
+            <li class="goal-item{% if stats.conversations >= 3 %} goal-done{% endif %}">
+                <span class="goal-check">{{ '✅' if stats.conversations >= 3 else '⬜' }}</span>
+                <span>3 conversas esta semana</span>
+            </li>
+            <li class="goal-item{% if stats.streak >= 7 %} goal-done{% endif %}">
+                <span class="goal-check">{{ '✅' if stats.streak >= 7 else '⬜' }}</span>
+                <span>7 dias de streak</span>
+            </li>
+            <li class="goal-item{% if stats.corrections >= 3 %} goal-done{% endif %}">
+                <span class="goal-check">{{ '✅' if stats.corrections >= 3 else '⬜' }}</span>
+                <span>3 correções recebidas</span>
+            </li>
+        </ul>
     </div>
 
-    <div class="card dashboard-card">
-        <div class="card-icon">📖</div>
-        <h3>Dicionário</h3>
-        <p class="card-desc">Busque palavras em espanhol com contexto e exemplos.</p>
-        <a href="{{ url_for('dictionary.dictionary') }}" class="btn btn-primary">Buscar →</a>
+    <div class="card dash-card">
+        <h3 class="dash-card-title">📚 Tópicos estudados</h3>
+        {% if stats.topics %}
+        <ul class="topic-list">
+            {% for topic in stats.topics %}
+            <li class="topic-item">
+                <span class="topic-name">{{ topic.topic }}</span>
+                <span class="topic-count">{{ topic.count }}x</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-msg">Nenhum tópico ainda. Que tal um exercício?</p>
+        {% endif %}
     </div>
 
-    <div class="card dashboard-card">
-        <div class="card-icon">⚙️</div>
-        <h3>Perfil</h3>
-        <p class="card-desc">Altere seu nível e gerencie sua conta.</p>
-        <a href="{{ url_for('profile.profile') }}" class="btn btn-primary">Editar →</a>
+    <div class="card dash-card dash-wide">
+        <h3 class="dash-card-title">📋 Últimas atividades</h3>
+        {% if stats.recent %}
+        <ul class="activity-feed">
+            {% for item in stats.recent %}
+            <li class="feed-item feed-{{ item.type }}">
+                <span class="feed-icon">{{ '✏️' if item.type == 'exercise' else '💬' }}</span>
+                <div class="feed-content">
+                    <span class="feed-title">{{ item.title }}</span>
+                    <span class="feed-meta">
+                        {{ item.created_at.strftime('%d/%m/%Y %H:%M') }}
+                        {% if item.type == 'exercise' and item.corrected %}
+                            · Corrigido
+                        {% elif item.type == 'exercise' %}
+                            · Pendente
+                        {% endif %}
+                    </span>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-msg">Nenhuma atividade ainda. Comece conversando com a Luna!</p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
